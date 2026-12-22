@@ -1313,24 +1313,6 @@
   <header class="mission-header">
     <div>
       <h1 class="mission-title">חדר בריחה חנוכה: <em>מסע בזמן בירושלים 165 לפנה״ס</em></h1>
-      <p class="mission-subtitle">
-        עמדת מורה אינטראקטיבית למקרן — אימות קודי המעטפות של 6 הקבוצות, הדלקת חנוכיית הבקרה, הפעלת מצפן הרמזים של קאפה ופריצת כספת מכונת הזמן.
-      </p>
-    </div>
-
-    <div class="status-strip">
-      <div class="stat-pill">
-        <span>נרות דולקים:</span>
-        <strong id="stat-candles"><bdi dir="ltr">0 / 9</bdi></strong>
-      </div>
-      <div class="stat-pill is-sky">
-        <span>מעטפות שפוצחו בכיתה:</span>
-        <strong id="stat-envelopes"><bdi dir="ltr">0 / 18</bdi></strong>
-      </div>
-      <div class="stat-pill is-mint">
-        <span>קבוצות שסיימו הכל:</span>
-        <strong id="stat-finished"><bdi dir="ltr">0 / 6</bdi></strong>
-      </div>
     </div>
   </header>
 
@@ -2370,10 +2352,6 @@
         unit.setAttribute(`aria-pressed`, lit ? `true` : `false`);
       });
 
-      const litCount = appState.candles.filter(Boolean).length;
-      const statCandles = document.getElementById(`stat-candles`);
-      if (statCandles) statCandles.innerHTML = `<bdi dir="ltr">${litCount} / 9</bdi>`;
-
       [1, 2, 3].forEach((envId) => {
         const pill = document.getElementById(`legend-env-${envId}`);
         if (!pill) return;
@@ -2567,25 +2545,6 @@
       renderGroupSelector();
       renderEnvelopeSelector();
       renderMatrix();
-
-      let totalEnvelopes = 0;
-      let finishedGroups = 0;
-      for (let g = 1; g <= 6; g++) {
-        let count = 0;
-        for (let e = 1; e <= 3; e++) {
-          if (appState.groups[g][e]) {
-            count++;
-            totalEnvelopes++;
-          }
-        }
-        if (count === 3) finishedGroups++;
-      }
-
-      const envStat = document.getElementById(`stat-envelopes`);
-      if (envStat) envStat.innerHTML = `<bdi dir="ltr">${totalEnvelopes} / 18</bdi>`;
-
-      const finStat = document.getElementById(`stat-finished`);
-      if (finStat) finStat.innerHTML = `<bdi dir="ltr">${finishedGroups} / 6</bdi>`;
     }
 
     function renderMatrix() {
