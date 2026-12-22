@@ -1378,12 +1378,6 @@
             <g id="menorah-candles-layer"></g>
           </svg>
 
-          <div class="menorah-legend">
-            <span id="legend-env-1" class="envelope-pill">מעטפה 1: נרות <bdi dir="ltr">1–3</bdi></span>
-            <span id="legend-env-2" class="envelope-pill">מעטפה 2: נרות <bdi dir="ltr">4–6</bdi></span>
-            <span id="legend-env-3" class="envelope-pill">מעטפה 3: נרות <bdi dir="ltr">7–8</bdi> + שמש</span>
-          </div>
-
           <div class="menorah-controls">
             <span class="menorah-hint">לחיצה ישירה על כל נר או להבה משנה את מצבו</span>
             <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
@@ -2350,13 +2344,6 @@
         const lit = appState.candles[c.idx];
         unit.setAttribute(`data-lit`, lit ? `true` : `false`);
         unit.setAttribute(`aria-pressed`, lit ? `true` : `false`);
-      });
-
-      [1, 2, 3].forEach((envId) => {
-        const pill = document.getElementById(`legend-env-${envId}`);
-        if (!pill) return;
-        const allLit = ENVELOPE_CANDLES[envId].every((idx) => appState.candles[idx]);
-        pill.classList.toggle(`is-lit`, allLit);
       });
     }
 
