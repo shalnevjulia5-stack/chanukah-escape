@@ -2413,13 +2413,12 @@
       if (!container) return;
       container.innerHTML = ``;
       for (let g = 1; g <= 6; g++) {
-        const solvedCount = [1, 2, 3].filter((e) => appState.groups[g][e]).length;
         const btn = document.createElement(`button`);
         btn.type = `button`;
         btn.className = `choice-btn${selectedGroup === g ? ` is-selected` : ``}`;
         btn.setAttribute(`role`, `radio`);
         btn.setAttribute(`aria-checked`, selectedGroup === g ? `true` : `false`);
-        btn.innerHTML = `<span>קבוצה ${g}</span><span class="choice-sub"><bdi dir="ltr">${solvedCount}/3</bdi></span>`;
+        btn.innerHTML = `<span>קבוצה ${g}</span>`;
         btn.onclick = () => selectGroup(g);
         container.appendChild(btn);
       }
