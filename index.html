@@ -725,13 +725,13 @@
 
     .digit-slots {
       display: flex;
-      gap: var(--space-sm);
+      gap: var(--space-xs);
       justify-content: center;
       direction: ltr;
     }
 
     .digit-slot {
-      width: 62px;
+      width: 54px;
       height: 74px;
       border-radius: var(--rounded-lg);
       background: var(--surface-container);
@@ -739,7 +739,7 @@
       display: grid;
       place-items: center;
       font-family: var(--font-label);
-      font-size: 2.25rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--primary);
       transition: border-color var(--dur-micro) var(--ease-out),
@@ -942,10 +942,10 @@
       border-radius: var(--rounded);
       color: var(--primary);
       font-family: var(--font-label);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 700;
       text-align: center;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.15em;
       direction: ltr;
     }
 
@@ -1393,7 +1393,7 @@
         <div class="panel-header">
           <div>
             <h2 id="vault-heading" class="panel-title">מתחם פריצת הכספת הסופית</h2>
-            <div class="panel-deck">הזינו את קוד המילוט השלם בן 9 הספרות לשחרור תיבת האוצר</div>
+            <div class="panel-deck">הזינו את קוד המילוט השלם בן 12 הספרות לשחרור תיבת האוצר</div>
           </div>
           <span id="vault-lock-badge" class="stat-pill">
             <i data-lucide="lock" id="vault-lock-icon" aria-hidden="true"></i>
@@ -1403,16 +1403,16 @@
 
         <div class="vault-segments">
           <div class="vault-seg-box">
-            <label class="vault-seg-label" for="vault-seg-1">מעטפה 1 (נרות <bdi dir="ltr">1–3</bdi>)</label>
-            <input type="text" id="vault-seg-1" class="vault-seg-input" maxlength="3" inputmode="numeric" placeholder="---" oninput="handleVaultSegmentInput(1, this)">
+            <label class="vault-seg-label" for="vault-seg-1">מעטפה 1</label>
+            <input type="text" id="vault-seg-1" class="vault-seg-input" maxlength="4" inputmode="numeric" placeholder="----" oninput="handleVaultSegmentInput(1, this)">
           </div>
           <div class="vault-seg-box">
-            <label class="vault-seg-label" for="vault-seg-2">מעטפה 2 (נרות <bdi dir="ltr">4–6</bdi>)</label>
-            <input type="text" id="vault-seg-2" class="vault-seg-input" maxlength="3" inputmode="numeric" placeholder="---" oninput="handleVaultSegmentInput(2, this)">
+            <label class="vault-seg-label" for="vault-seg-2">מעטפה 2</label>
+            <input type="text" id="vault-seg-2" class="vault-seg-input" maxlength="4" inputmode="numeric" placeholder="----" oninput="handleVaultSegmentInput(2, this)">
           </div>
           <div class="vault-seg-box">
-            <label class="vault-seg-label" for="vault-seg-3">מעטפה 3 (נרות <bdi dir="ltr">7–9</bdi>)</label>
-            <input type="text" id="vault-seg-3" class="vault-seg-input" maxlength="3" inputmode="numeric" placeholder="---" oninput="handleVaultSegmentInput(3, this)">
+            <label class="vault-seg-label" for="vault-seg-3">מעטפה 3</label>
+            <input type="text" id="vault-seg-3" class="vault-seg-input" maxlength="4" inputmode="numeric" placeholder="----" oninput="handleVaultSegmentInput(3, this)">
           </div>
         </div>
 
@@ -1427,10 +1427,7 @@
           </button>
         </div>
 
-        <div id="vault-feedback" class="feedback-banner" aria-live="polite">
-          <i data-lucide="shield-alert" aria-hidden="true"></i>
-          <span>אספו את 9 הספרות משלוש המעטפות והקישו את הרצף המלא כדי לפרוץ את כספת האוצר.</span>
-        </div>
+        <div id="vault-feedback" class="feedback-banner" aria-live="polite" style="display: none;"></div>
       </section>
     </div>
 
@@ -1441,7 +1438,7 @@
         <div class="panel-header">
           <div>
             <h2 id="station-heading" class="panel-title">עמדת בדיקת מעטפות לכיתה</h2>
-            <div class="panel-deck">התלמידים בוחרים קבוצה, מסמנים מעטפה ומקלידים את קוד 3 הספרות</div>
+            <div class="panel-deck">התלמידים בוחרים קבוצה, מסמנים מעטפה ומקלידים את קוד 4 הספרות</div>
           </div>
         </div>
 
@@ -1456,13 +1453,14 @@
         </div>
 
         <div class="station-step" style="margin-bottom: 0;">
-          <label class="field-label" for="station-code-input">3. הזנת קוד 3 הספרות של המעטפה:</label>
+          <label class="field-label" for="station-code-input">3. הזנת קוד 4 הספרות של המעטפה:</label>
           <div class="code-entry-layout">
             <div class="code-display-col">
               <div class="digit-slots" aria-hidden="true">
                 <div id="slot-0" class="digit-slot is-active">-</div>
                 <div id="slot-1" class="digit-slot">-</div>
                 <div id="slot-2" class="digit-slot">-</div>
+                <div id="slot-3" class="digit-slot">-</div>
               </div>
 
               <div class="text-code-input-wrap">
@@ -1470,10 +1468,10 @@
                   type="text"
                   id="station-code-input"
                   class="code-input"
-                  maxlength="3"
+                  maxlength="4"
                   inputmode="numeric"
                   autocomplete="off"
-                  placeholder="000"
+                  placeholder="0000"
                   oninput="handleStationInput(this.value)"
                   onkeydown="handleStationKeydown(event)"
                 >
@@ -1504,7 +1502,7 @@
 
         <div id="station-feedback" class="feedback-banner" aria-live="polite">
           <i data-lucide="info" aria-hidden="true"></i>
-          <span>מוכנים לבדיקה: בחרו את הקבוצה ואת המעטפה והקלידו 3 ספרות.</span>
+          <span>מוכנים לבדיקה: בחרו את הקבוצה ואת המעטפה והקלידו 4 ספרות.</span>
         </div>
       </section>
 
@@ -1685,7 +1683,7 @@
         פאיצ׳יק, דלתא ולמדא חולצו בהצלחה מירושלים <bdi dir="ltr">165</bdi> לפנה״ס!
       </p>
       <p class="victory-note">
-        קוד המילוט אומת (<bdi dir="ltr">8-4-3-4-6-3-0-5-6</bdi>) — הגיע הזמן לפתוח את הקופסה, לחלק מטבעות שוקולד ולהדליק את חנוכיית התובנות!
+        קוד המילוט אומת (<bdi dir="ltr">8434-4630-0462</bdi>) — הגיע הזמן לפתוח את הקופסה, לחלק מטבעות שוקולד ולהדליק את חנוכיית התובנות!
       </p>
 
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm);">
@@ -1708,10 +1706,11 @@
     // Constants & Initial State
     // =========================================================================
     const TOTAL_SECONDS = 45 * 60;
+    // TODO: Temporary 4-digit codes mapped from lesson_plan_chanukah_12_questions.docx — confirm final codes before merging to main
     const ENVELOPE_CODES = {
-      1: `843`,
-      2: `463`,
-      3: `056`
+      1: `8434`,
+      2: `4630`,
+      3: `0462`
     };
     const ENVELOPE_CANDLES = {
       1: [0, 1, 2],
@@ -1719,11 +1718,11 @@
       3: [6, 7, 8]
     };
     const ENVELOPE_LABELS = {
-      1: `מעטפה 1 (נרות 1–3)`,
-      2: `מעטפה 2 (נרות 4–6)`,
-      3: `מעטפה 3 (נרות 7–8 + שמש)`
+      1: `מעטפה 1`,
+      2: `מעטפה 2`,
+      3: `מעטפה 3`
     };
-    const FINAL_VAULT_CODE = `843463056`;
+    const FINAL_VAULT_CODE = `${ENVELOPE_CODES[1]}${ENVELOPE_CODES[2]}${ENVELOPE_CODES[3]}`;
 
     const CANDLE_POSITIONS = [
       { idx: 0, x: 540, label: `1`, isShamash: false },
@@ -2394,9 +2393,9 @@
       if (!container) return;
       container.innerHTML = ``;
       const items = [
-        { id: 1, title: `מעטפה 1`, sub: `נרות 1–3` },
-        { id: 2, title: `מעטפה 2`, sub: `נרות 4–6` },
-        { id: 3, title: `מעטפה 3`, sub: `נרות 7–8 + שמש` }
+        { id: 1, title: `מעטפה 1` },
+        { id: 2, title: `מעטפה 2` },
+        { id: 3, title: `מעטפה 3` }
       ];
       items.forEach((item) => {
         const isDone = appState.groups[selectedGroup][item.id];
@@ -2405,7 +2404,7 @@
         btn.className = `env-btn${selectedEnvelope === item.id ? ` is-selected` : ``}${isDone ? ` is-done` : ``}`;
         btn.setAttribute(`role`, `radio`);
         btn.setAttribute(`aria-checked`, selectedEnvelope === item.id ? `true` : `false`);
-        btn.innerHTML = `<span>${item.title} ${isDone ? `✓` : ``}</span><span class="choice-sub">${item.sub}</span>`;
+        btn.innerHTML = `<span>${item.title} ${isDone ? `✓` : ``}</span>`;
         btn.onclick = () => selectEnvelope(item.id);
         container.appendChild(btn);
       });
@@ -2438,13 +2437,13 @@
     }
 
     function syncStationSlots() {
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < 4; i++) {
         const slot = document.getElementById(`slot-${i}`);
         if (!slot) continue;
         const ch = stationCode[i];
         slot.textContent = ch ? ch : `-`;
         slot.classList.toggle(`is-filled`, Boolean(ch));
-        slot.classList.toggle(`is-active`, i === Math.min(2, stationCode.length));
+        slot.classList.toggle(`is-active`, i === Math.min(3, stationCode.length));
       }
       const input = document.getElementById(`station-code-input`);
       if (input && input.value !== stationCode) {
@@ -2453,7 +2452,7 @@
     }
 
     function handleStationInput(val) {
-      stationCode = String(val).replace(/\D/g, ``).slice(0, 3);
+      stationCode = String(val).replace(/\D/g, ``).slice(0, 4);
       syncStationSlots();
     }
 
@@ -2465,7 +2464,7 @@
     }
 
     function pressKeypad(digit) {
-      if (stationCode.length >= 3) return;
+      if (stationCode.length >= 4) return;
       SoundEngine.playTick();
       stationCode += digit;
       syncStationSlots();
@@ -2498,9 +2497,9 @@
     }
 
     function verifyEnvelopeCode() {
-      if (stationCode.length < 3) {
+      if (stationCode.length < 4) {
         SoundEngine.playError();
-        setStationFeedback(`error`, `יש להזין 3 ספרות מלאות עבור ${ENVELOPE_LABELS[selectedEnvelope]}.`);
+        setStationFeedback(`error`, `יש להזין 4 ספרות מלאות עבור ${ENVELOPE_LABELS[selectedEnvelope]}.`);
         return;
       }
 
@@ -2581,9 +2580,9 @@
     // Final Vault Breach & Victory Overlay
     // =========================================================================
     function handleVaultSegmentInput(segIdx, inputEl) {
-      const cleaned = String(inputEl.value).replace(/\D/g, ``).slice(0, 3);
+      const cleaned = String(inputEl.value).replace(/\D/g, ``).slice(0, 4);
       inputEl.value = cleaned;
-      if (cleaned.length === 3 && segIdx < 3) {
+      if (cleaned.length === 4 && segIdx < 3) {
         const nextEl = document.getElementById(`vault-seg-${segIdx + 1}`);
         if (nextEl) nextEl.focus();
       }
@@ -2592,6 +2591,7 @@
     function setVaultFeedback(type, htmlContent) {
       const box = document.getElementById(`vault-feedback`);
       if (!box) return;
+      box.style.display = `flex`;
       box.classList.remove(`is-success`, `is-error`);
       let icon = `shield-alert`;
       if (type === `success`) {
@@ -2622,9 +2622,9 @@
         const s1 = document.getElementById(`vault-seg-1`);
         const s2 = document.getElementById(`vault-seg-2`);
         const s3 = document.getElementById(`vault-seg-3`);
-        if (s1 && !s1.value) s1.value = `843`;
-        if (s2 && !s2.value) s2.value = `463`;
-        if (s3 && !s3.value) s3.value = `056`;
+        if (s1 && !s1.value) s1.value = ENVELOPE_CODES[1];
+        if (s2 && !s2.value) s2.value = ENVELOPE_CODES[2];
+        if (s3 && !s3.value) s3.value = ENVELOPE_CODES[3];
         setVaultFeedback(`success`, `הכספת נפרצה בהצלחה! כל 9 הנרות דולקים והאוצר בידינו!`);
       }
       refreshIcons();
@@ -2637,9 +2637,9 @@
       if (!s1 || !s2 || !s3) return;
 
       const combined = `${s1.value}${s2.value}${s3.value}`.replace(/\D/g, ``);
-      if (combined.length < 9) {
+      if (combined.length < 12) {
         SoundEngine.playError();
-        setVaultFeedback(`error`, `יש להשלים את כל 9 הספרות (3 ספרות מכל מעטפה) כדי לפרוץ את הכספת.`);
+        setVaultFeedback(`error`, `יש להשלים את כל 12 הספרות (4 ספרות מכל מעטפה) כדי לפרוץ את הכספת.`);
         return;
       }
 
@@ -2849,7 +2849,12 @@
       closeVictoryOverlay();
       clearStationCode();
       setStationFeedback(`info`, `הלוח אופס ומוכן לשיעור חדש! בחרו קבוצה ומעטפה להתחלה.`);
-      setVaultFeedback(`info`, `אספו את 9 הספרות משלוש המעטפות והקישו את הרצף המלא כדי לפרוץ את כספת האוצר.`);
+      const vaultFb = document.getElementById(`vault-feedback`);
+      if (vaultFb) {
+        vaultFb.style.display = `none`;
+        vaultFb.classList.remove(`is-success`, `is-error`);
+        vaultFb.innerHTML = ``;
+      }
 
       renderTimer();
       updateMenorahDisplay();
